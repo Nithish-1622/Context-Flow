@@ -32,7 +32,7 @@ Copy-Item backend\.env.example backend\.env
 # edit backend\.env and set GROQ_API_KEY=...
 ```
 
-The chat path calls Groq's OpenAI-compatible API using `llama-3.3-70b-versatile`. Keys are never sent to the browser. Without a key, the UI shows an explicit provider configuration error rather than returning a fake answer.
+The chat path calls Groq's OpenAI-compatible API using `openai/gpt-oss-120b` by default. Override the model with `GROQ_MODEL` in `backend/.env` if needed. Keys are never sent to the browser. Without a key, the UI shows an explicit provider configuration error rather than returning a fake answer.
 
 Memory embeddings use the configurable OpenAI-compatible interface. Set `EMBEDDING_PROVIDER=openai-compatible`, `EMBEDDING_API_KEY`, and optionally `EMBEDDING_BASE_URL`/`EMBEDDING_MODEL` to use a hosted or local compatible service. The configured model must return 1536-dimensional vectors to match the database schema. The deterministic local hash provider is development-only and is rejected when `DJANGO_DEBUG=false`.
 
